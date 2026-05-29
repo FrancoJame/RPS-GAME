@@ -1,0 +1,196 @@
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #0f172a;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Changed from height to min-height to handle smaller heights safely */
+    padding: 15px; /* Adds a safety buffer near the screen edges */
+    box-sizing: border-box;
+}
+
+.game-container {
+    background-color: #1e293b;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+}
+
+h2 {
+    margin-top: 0;
+    color: #38bdf8;
+    font-size: 1.8rem;
+}
+
+/* Control Center Layout for Circle and Start Button */
+.control-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#status-circle {
+    width: 80px;
+    height: 80px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    transition: all 0.2s ease;
+}
+
+#start-btn {
+    background-color: #f59e0b;
+    color: #0f172a;
+    font-weight: bold;
+    padding: 10px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#start-btn:hover {
+    background-color: #d97706;
+}
+
+.choices {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px; /* Ensures buttons don't slam into each other */
+    margin: 25px 0;
+}
+
+button {
+    font-size: 1.2rem;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #334155;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    flex: 1; /* Allows choices buttons to share width evenly */
+    max-width: 120px; /* Keeps them from getting awkwardly wide on desktop */
+}
+
+button:hover:not(:disabled) {
+    background-color: #475569;
+    transform: scale(1.05);
+}
+
+/* Styles specifically for when weapon buttons are locked */
+button:disabled {
+    background-color: #1e293b;
+    border: 2px dashed #334155;
+    color: #64748b;
+    cursor: not-allowed;
+    transform: scale(1) !important;
+}
+
+.results-board {
+    background-color: #0f172a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.results-board p {
+    font-size: 1.1rem;
+    margin: 8px 0;
+    color: #94a3b8;
+}
+
+span {
+    font-weight: bold;
+    color: #ffffff;
+}
+
+#game-outcome {
+    font-size: 1.5rem;
+    margin-top: 15px;
+    color: #f59e0b;
+}
+
+.score-board {
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-top: 2px solid #334155;
+    padding-top: 15px;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* For Mobile Devices (Screens up to 480px wide) */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 20px; /* Reduce container bulk */
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    #status-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 1.6rem;
+    }
+
+    #start-btn {
+        padding: 8px 20px;
+        font-size: 1rem;
+    }
+
+    .choices {
+        margin: 20px 0;
+        gap: 8px;
+    }
+
+    button {
+        font-size: 1rem;
+        padding: 12px 10px; /* Slims down padding for tighter displays */
+    }
+
+    .results-board p {
+        font-size: 1rem;
+    }
+
+    #game-outcome {
+        font-size: 1.3rem;
+    }
+
+    .score-board {
+        font-size: 1.1rem;
+    }
+}
+
+/* For Extra Small / Narrow Screen Devices (Screens under 360px wide) */
+@media (max-width: 360px) {
+    .choices {
+        flex-direction: column; /* Stack choice options vertically if screen is too narrow */
+        align-items: center;
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+        max-width: 200px; /* Center looks neat as full-width blocks */
+        padding: 10px;
+    }
+}
